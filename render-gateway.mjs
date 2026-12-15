@@ -19,6 +19,7 @@ serverProc.on("exit", (code) => process.exit(code ?? 1));
 
 function resolveTarget(url) {
   if (url.startsWith("/w0/")) return { port: 3001, path: url.slice(3) || "/" };
+  if (url.startsWith("/api/create_game")) return { port: 3001, path: url };
   return { port: 3000, path: url };
 }
 
